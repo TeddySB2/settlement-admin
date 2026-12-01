@@ -14,10 +14,26 @@
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- 데모용: 아래 세 라이브러리는 알려진 CVE 가 있는 버전이다. 운영에 쓰지 않는다. -->
-    <jackson.version>2.13.2</jackson.version>
-    <commons-text.version>1.9</commons-text.version>
+    <jackson.version>2.18.9</jackson.version>
+    <commons-text.version>1.10.0</commons-text.version>
     <snakeyaml.version>1.30</snakeyaml.version>
   </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- Concert Action #67: 전이 의존 라이브러리 보안 버전 고정 -->
+      <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-core</artifactId>
+        <version>2.18.11</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>3.18.0</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 
   <dependencies>
     <dependency>
